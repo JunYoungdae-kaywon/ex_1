@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EXHIBITION NOTE ENGINE</title>
+<style>
+:root{--paper:#f4efe4;--ink:#1e1e1a;--char:#2e2a26;--line:#3b3834;--accent:#b6492d;--rust:#8a4a32;--tape:#d9d0bc}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans KR",sans-serif;background:var(--paper);color:var(--char);line-height:1.45;background-image:radial-gradient(#0000000d 1px, transparent 1px);background-size:3px 3px}
+.wrap{max-width:1280px;margin:0 auto;padding:18px}
+.poster{position:relative;border:2px solid var(--ink);padding:18px;background:linear-gradient(180deg,#f8f3e8,#efe7d8);box-shadow:10px 10px 0 #0000001f;overflow:hidden}
+.poster:before{content:"";position:absolute;inset:10px;border:1px dashed #00000055;pointer-events:none}
+.stamp{display:inline-block;border:2px solid var(--accent);color:var(--accent);font-weight:900;padding:4px 8px;transform:rotate(-4deg);letter-spacing:.08em}
+h1{font-size:clamp(2rem,4.5vw,3.8rem);margin:8px 0 4px;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+.sub{font-family:monospace;border-left:4px solid var(--ink);padding-left:10px;max-width:70ch}
+.collage{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:14px}
+.note,.panel,.card{background:#f8f4ea;border:2px solid var(--line);padding:12px;position:relative}
+.note:after,.panel:after,.card:after{content:"";position:absolute;top:-8px;right:18px;width:60px;height:16px;background:var(--tape);transform:rotate(2deg)}
+.hand{font-family:"Nanum Pen Script",cursive;font-size:1.25rem}
+.arrow{display:inline-block;transform:rotate(-4deg);border-bottom:2px solid var(--ink);padding:0 8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.label{font-family:monospace;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;background:#000;color:#fff;padding:2px 6px;display:inline-block}
+.table{width:100%;border-collapse:collapse;font-size:.9rem}.table th,.table td{border:1px solid #4c4944;padding:6px;vertical-align:top}.table th{background:#ded6c7}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}input,select,textarea,button{font:inherit}input,select,textarea{width:100%;padding:8px;background:#fffdf8;border:2px solid #5b564e}
+button{border:2px solid var(--ink);background:#efe5d2;padding:8px 10px;font-weight:800;cursor:pointer;position:relative}
+button:hover{transform:translate(-1px,-1px)}button.primary{background:var(--accent);color:#fff}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:8px}.full{grid-column:1/-1}
+.article{border:1px dashed #57524a;padding:8px;margin:8px 0;background:#fffaf0}.chip{border:1px solid #000;padding:1px 5px;font-size:.76rem;background:#eee7d6}
+.viewer{height:380px;border:2px solid #4d463e;background:#fff}.viewer iframe{width:100%;height:100%;border:0}
+.mobile-guide{border-left:4px solid var(--rust);padding-left:10px}
+@media (max-width:980px){.collage,.grid,.form{grid-template-columns:1fr}}
+@media print{.no-print{display:none!important}.poster,.note,.panel,.card{box-shadow:none}.table th{background:#eee}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="poster">
+    <span class="stamp">EXHIBITION WEBZINE LAB</span>
+    <h1>Vol.01 시작하는 시선</h1>
+    <p class="sub">작동 원리 / 실험 중 / 다시 설계 필요 / 이 부분이 핵심 — 전시디자인 학과의 창작 과정과 결과를 설계도처럼 기록하는 웹진 제작 앱.</p>
+    <div class="collage">
+      <div class="note">
+        <div class="label">MAIN COVER BOARD</div>
+        <p class="hand">중앙 비주얼 + 주변 주석 + 화살표 + 번호표로 구성. 스크롤은 도면 탐험처럼.</p>
+        <p><span class="arrow">→ 핵심 주제</span> 시작 / 과정 / 확장 / 아카이브</p>
+        <p><span class="chip">NOTE 01</span> 기사들은 완성본이 아니라 실험 기록 단위로 배치.</p>
+      </div>
+      <div class="panel">
+        <div class="label">ANNUAL PLAN</div>
+        <table class="table" id="plan"><thead><tr><th>호수</th><th>계절</th><th>발행일</th><th>주제</th><th>상태</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <article class="card">
+      <div class="label">ARCHIVE / TOC</div>
+      <div class="toolbar"><input id="search" placeholder="섹션·제목·담당 검색" /></div>
+      <table class="table" id="contents"><thead><tr><th>페이지</th><th>섹션</th><th>제목</th><th>유형</th><th>담당</th><th>자료</th></tr></thead><tbody></tbody></table>
+    </article>
+
+    <article class="card">
+      <div class="label">EDITOR CONSOLE</div>
+      <form id="form" class="form no-print">
+        <input id="page" placeholder="페이지" required /><input id="section" placeholder="섹션" required />
+        <input id="title" class="full" placeholder="기사 제목" required />
+        <input id="type" placeholder="콘텐츠 유형" required /><input id="editor" placeholder="담당 에디터" required />
+        <input id="target" placeholder="인터뷰/취재 대상" /><select id="photo"><option>필요</option><option>불필요</option></select>
+        <button class="primary" type="submit">기사 조각 추가</button>
+      </form>
+      <div class="toolbar no-print"><button id="print">PDF 출력</button><button id="json">JSON 내보내기</button><input id="pdf" type="file" accept="application/pdf" /></div>
+      <div class="viewer"><iframe id="viewer" title="pdf viewer"></iframe></div>
+      <div id="preview"></div>
+    </article>
+  </section>
+
+  <section class="card" style="margin-top:12px">
+    <div class="label">PAGE COMPOSITION PROPOSAL</div>
+    <ol>
+      <li><b>메인 커버 페이지</b>: 중앙 대표 이미지 + 주변 주석/화살표/인용구 콜라주. 클릭 시 섹션 점프.</li>
+      <li><b>기사 상세 페이지</b>: 상단 도면 타이틀 블록(호수/페이지/실험상태), 본문은 2열 노트 + 캡션 + 제작 로그.</li>
+      <li><b>인터뷰 페이지</b>: Q/A를 라벨 태그 형태로 분절, 핵심 발언은 스탬프 스타일 강조.</li>
+      <li><b>아카이브/목차 페이지</b>: 표 기반 인덱스 + 카테고리 픽토그램 + 자료 필요 체크.</li>
+      <li class="mobile-guide"><b>모바일</b>: 1열 전환, 표는 가로 스크롤, 주석/라벨 크기 축소, CTA 버튼은 하단 고정 스위치형.</li>
+    </ol>
+  </section>
+</div>
+
+<script>
+const STORAGE_KEY="zine_mech_note_v3";
+const seed={
+plan:[
+{vol:"Vol.01",season:"봄",date:"2026-03-15",theme:"시작하는 시선",status:"진행"},
+{vol:"Vol.02",season:"여름",date:"2026-06-15",theme:"과정의 기록",status:"예정"},
+{vol:"Vol.03",season:"가을",date:"2026-09-15",theme:"확장하는 전시",status:"예정"},
+{vol:"Vol.04",season:"겨울",date:"2027-12-15",theme:"한 해의 아카이브",status:"예정"}],
+contents:[
+{page:"표지",section:"표지",title:"전시디자인 매거진 Vol.01",type:"표지",editor:"디자인팀",target:"",photo:"필요"},
+{page:"2쪽",section:"여는 글",title:"창간 인사",type:"발간사",editor:"편집장",target:"책임교수",photo:"불필요"},
+{page:"3쪽",section:"이번 호의 시선",title:"왜 전시디자인 매거진인가",type:"기획 기사",editor:"기획팀",target:"",photo:"필요"}
+]};
+let db=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null")||seed;
+const save=()=>localStorage.setItem(STORAGE_KEY,JSON.stringify(db));
+function render(){
+  document.querySelector("#plan tbody").innerHTML=db.plan.map(p=>`<tr><td>${p.vol}</td><td>${p.season}</td><td>${p.date}</td><td>${p.theme}</td><td>${p.status}</td></tr>`).join("");
+  const q=document.getElementById("search").value.trim();
+  const filtered=db.contents.filter(c=>`${c.page} ${c.section} ${c.title} ${c.editor}`.includes(q));
+  document.querySelector("#contents tbody").innerHTML=filtered.map(c=>`<tr><td>${c.page}</td><td>${c.section}</td><td>${c.title}</td><td>${c.type}</td><td>${c.editor}</td><td>${c.photo}</td></tr>`).join("");
+  document.getElementById("preview").innerHTML=filtered.map(c=>`<div class='article'><span class='chip'>${c.page}</span> <b>${c.title}</b><div>${c.section} · ${c.type} · ${c.editor}</div><div class='hand'>메모: ${c.target||"아직 미완성"}</div></div>`).join("");
+}
+document.getElementById("form").addEventListener("submit",e=>{e.preventDefault();db.contents.push({page:page.value,section:section.value,title:title.value,type:type.value,editor:editor.value,target:target.value,photo:photo.value});save();render();e.target.reset();});
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("print").addEventListener("click",()=>window.print());
+document.getElementById("pdf").addEventListener("change",e=>{const f=e.target.files[0];if(f)document.getElementById("viewer").src=URL.createObjectURL(f);});
+document.getElementById("json").addEventListener("click",()=>{const b=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="exhibition-zine-data.json";a.click();URL.revokeObjectURL(a.href);});
+render();
+</script>
+</body></html>
